@@ -61,7 +61,6 @@
     return [m && minF.format(m), (r || !m) && secF.format(r)].filter(Boolean).join(" ");
   };
   const clock = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  const clockShort = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" });
   const dayName = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" });
   const dayNameYear = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   // the bars are the prober's days, which are UTC days
@@ -297,45 +296,18 @@
   document.addEventListener("pointerdown", e => { if (!e.target.closest(".bars")) hideTip(); });
   addEventListener("scroll", hideTip, { passive: true });
 
-  // ── the log: the prober's latest run, typed out one service at a time; each line pings its row.
-  // The times are the ones the prober measured at the minute shown, not anything timed in this browser.
+  // ── while the summary is fresh, the rows' dots pulse one after the other
 
-  const term = document.getElementById("term");
-  const lines = ["> olict status --watch"];
-  const draw = () => term.replaceChildren(...lines.slice(-5).map((s, i, a) =>
-    h("span", { style: `opacity:${(1 - (a.length - 1 - i) * 0.17).toFixed(2)}` }, s + "\n")));
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
   let turn = 0, data = { sum: null, wit: null };
 
-  async function logLine() {
-    const { sum } = data;
-    const fresh = !!sum && Date.now() - sum.at <= STALE;
-    let line = "> waiting for monitoring data";
-    if (fresh) {
-      const c = COMPONENTS[turn++ % COMPONENTS.length], comp = sum.components[c];
-      const word = comp.state === "up" ? "ok" : comp.state;
-      line = `${clockShort.format(sum.at)} probe ${c} `.padEnd(26, ".") + ` ${String(comp.state === "down" ? "—" : comp.ms).padStart(4)} ms  ${word}`;
-      const dot = sitesEl.querySelector(`.srv[data-row="${c}"] .dot`);
-      if (dot) {
-        dot.classList.remove("ping");
-        void dot.offsetWidth;   // restart the animation
-        dot.classList.add("ping");
-      }
-    } else if (lines.at(-1) === line) return;
-    if (lines.length > 40) lines.splice(0, lines.length - 5);
-    // a hidden tab clamps timers to a second, so it gets whole lines instead of typing
-    if (reduced || document.hidden) { lines.push(line); draw(); return; }
-    lines.push("");
-    for (let i = 3; i < line.length + 3; i += 3) {
-      lines[lines.length - 1] = line.slice(0, i);
-      draw();
-      await wait(14);
-    }
-  }
-  async function watch() {
-    await logLine();
-    setTimeout(watch, 1700);
+  function pulse() {
+    if (!data.sum || Date.now() - data.sum.at > STALE) return;
+    const c = COMPONENTS[turn++ % COMPONENTS.length];
+    const dot = sitesEl.querySelector(`.srv[data-row="${c}"] .dot`);
+    if (!dot) return;
+    dot.classList.remove("ping");
+    void dot.offsetWidth;   // restart the animation
+    dot.classList.add("ping");
   }
 
   // ── samples of every state, for ?mock=
@@ -399,8 +371,7 @@
   async function refresh() { render(await load()); }
 
   translate();
-  draw();
-  refresh().then(() => setTimeout(watch, 600));
+  refresh().then(() => setInterval(pulse, 1900));
   setInterval(refresh, MIN);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 

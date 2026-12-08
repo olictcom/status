@@ -182,22 +182,18 @@
     70%  { box-shadow: 0 0 0 0.2em rgba(255, 255, 255, 0); }
     100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
   }
+  .hero hr {
+    height: 1px;
+    margin: clamp(1.5rem, 3.5vh, 2.25rem) 0 0;
+    border: 0;
+    background: var(--rule);
+  }
   .sum {
     max-width: 36em;
-    margin: 1.4rem 0 0;
+    margin: 1.25rem 0 0;
     font-size: clamp(16px, 1.6vw, 19px);
     line-height: 1.5;
     text-wrap: pretty;
-  }
-
-  /* the probes, typed out as they run; each one also pings its server's row below */
-  .term {
-    min-height: calc(1.6em * 5);
-    margin: 1.75rem 0 0;
-    color: var(--white);
-    font: 500 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    white-space: pre;
-    overflow: hidden;
   }
 
   .legend {
@@ -679,7 +675,6 @@
     .site-head { min-height: 104px; }
     .day { grid-template-columns: minmax(0, 1fr); }
     .steps li { grid-template-columns: 4.75rem minmax(0, 1fr); }
-    .term { font-size: 11.5px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -704,8 +699,8 @@
     <main>
       <section class="hero" aria-labelledby="ok">
         <h1 id="ok"><span id="headline" data-t="hero.checking">Checking…</span><span class="stop" id="stop" aria-hidden="true"></span></h1>
+        <hr>
         <p class="sum" id="sum"></p>
-        <pre class="term" id="term" aria-hidden="true"></pre>
       </section>
 
       <ul class="legend" id="legend">
@@ -761,7 +756,7 @@
     </svg>
   </template>
 
-  <script src="/strings.js?v=3"></script>
-  <script src="/status.js?v=3"></script>
+  <script src="/strings.js?v=4"></script>
+  <script src="/status.js?v=4"></script>
 </body>
 </html>

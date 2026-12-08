@@ -13,7 +13,7 @@ const STRINGS = {
   en: {
     "doc.title": "Olict status", "status": "Status", "back": "Back",
     "hero.checking": "Checking…",
-    "hero.ok": "All systems operational",
+    "hero.ok": "If you are reading this, everything is OK",
     "hero.degraded": "Some systems are degraded",
     "hero.down": "We are having an outage",
     "hero.nodata": "Monitoring data is unavailable",
@@ -46,7 +46,7 @@ const STRINGS = {
   it: {
     "doc.title": "Stato dei sistemi Olict", "status": "Stato dei sistemi", "back": "Indietro",
     "hero.checking": "Verifica in corso…",
-    "hero.ok": "Tutti i sistemi sono operativi",
+    "hero.ok": "Se stai leggendo questo, è tutto OK",
     "hero.degraded": "Alcuni sistemi sono degradati",
     "hero.down": "È in corso un disservizio",
     "hero.nodata": "I dati di monitoraggio non sono disponibili",
@@ -79,7 +79,7 @@ const STRINGS = {
   tr: {
     "doc.title": "Olict sistem durumu", "status": "Sistem durumu", "back": "Geri",
     "hero.checking": "Kontrol ediliyor…",
-    "hero.ok": "Tüm sistemler çalışıyor",
+    "hero.ok": "Bunu okuyorsanız her şey yolunda",
     "hero.degraded": "Bazı sistemlerde sorun var",
     "hero.down": "Şu anda kesinti yaşıyoruz",
     "hero.nodata": "İzleme verileri alınamıyor",
@@ -112,7 +112,7 @@ const STRINGS = {
   fr: {
     "doc.title": "État des systèmes Olict", "status": "État des systèmes", "back": "Retour",
     "hero.checking": "Vérification…",
-    "hero.ok": "Tous les systèmes fonctionnent",
+    "hero.ok": "Si vous lisez ceci, tout va bien",
     "hero.degraded": "Certains systèmes sont dégradés",
     "hero.down": "Une panne est en cours",
     "hero.nodata": "Les données de supervision sont indisponibles",
@@ -145,7 +145,7 @@ const STRINGS = {
   es: {
     "doc.title": "Estado de los sistemas Olict", "status": "Estado de los sistemas", "back": "Volver",
     "hero.checking": "Comprobando…",
-    "hero.ok": "Todos los sistemas funcionan",
+    "hero.ok": "Si estás leyendo esto, todo va bien",
     "hero.degraded": "Algunos sistemas están degradados",
     "hero.down": "Tenemos una interrupción del servicio",
     "hero.nodata": "Los datos de monitorización no están disponibles",
@@ -178,7 +178,7 @@ const STRINGS = {
   de: {
     "doc.title": "Olict Systemstatus", "status": "Systemstatus", "back": "Zurück",
     "hero.checking": "Wird geprüft…",
-    "hero.ok": "Alle Systeme laufen",
+    "hero.ok": "Wenn Sie das lesen, ist alles in Ordnung",
     "hero.degraded": "Einige Systeme sind beeinträchtigt",
     "hero.down": "Wir haben derzeit einen Ausfall",
     "hero.nodata": "Monitoring-Daten sind nicht verfügbar",
@@ -211,7 +211,7 @@ const STRINGS = {
   pt: {
     "doc.title": "Status dos sistemas Olict", "status": "Status dos sistemas", "back": "Voltar",
     "hero.checking": "Verificando…",
-    "hero.ok": "Todos os sistemas funcionando",
+    "hero.ok": "Se você está lendo isto, está tudo bem",
     "hero.degraded": "Alguns sistemas estão degradados",
     "hero.down": "Estamos com uma interrupção",
     "hero.nodata": "Os dados de monitoramento estão indisponíveis",
@@ -244,7 +244,7 @@ const STRINGS = {
   nl: {
     "doc.title": "Olict systeemstatus", "status": "Systeemstatus", "back": "Terug",
     "hero.checking": "Controleren…",
-    "hero.ok": "Alle systemen werken",
+    "hero.ok": "Als je dit leest, is alles in orde",
     "hero.degraded": "Sommige systemen zijn verstoord",
     "hero.down": "We hebben een storing",
     "hero.nodata": "Monitoringgegevens zijn niet beschikbaar",
@@ -277,7 +277,7 @@ const STRINGS = {
   pl: {
     "doc.title": "Status systemów Olict", "status": "Status systemów", "back": "Wróć",
     "hero.checking": "Sprawdzamy…",
-    "hero.ok": "Wszystkie systemy działają",
+    "hero.ok": "Jeśli to czytasz, wszystko jest w porządku",
     "hero.degraded": "Część systemów działa z zakłóceniami",
     "hero.down": "Mamy awarię",
     "hero.nodata": "Dane z monitoringu są niedostępne",
@@ -310,7 +310,7 @@ const STRINGS = {
   ro: {
     "doc.title": "Starea sistemelor Olict", "status": "Starea sistemelor", "back": "Înapoi",
     "hero.checking": "Se verifică…",
-    "hero.ok": "Toate sistemele funcționează",
+    "hero.ok": "Dacă citești asta, totul este în regulă",
     "hero.degraded": "Unele sisteme sunt degradate",
     "hero.down": "Avem o întrerupere",
     "hero.nodata": "Datele de monitorizare nu sunt disponibile",
@@ -343,7 +343,7 @@ const STRINGS = {
   ru: {
     "doc.title": "Статус систем Olict", "status": "Статус систем", "back": "Назад",
     "hero.checking": "Проверяем…",
-    "hero.ok": "Все системы работают",
+    "hero.ok": "Если вы это читаете, всё в порядке",
     "hero.degraded": "Часть систем работает со сбоями",
     "hero.down": "У нас сбой",
     "hero.nodata": "Данные мониторинга недоступны",
